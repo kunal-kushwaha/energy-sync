@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --insights-red: #E4002B;
+  --insights-yellow: #FFCD00;
+  --insights-green: #78BE20;
+  --insights-blue: #00A3E0;
+  --glass-bg: #0F172A;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-[#0F172A] text-slate-100 min-h-screen;
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+  @apply backdrop-blur-lg border border-white/10 shadow-2xl;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  @apply backdrop-blur-lg border border-white/10 rounded-2xl;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Shimmer Text Effect */
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.4) 25%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(255, 255, 255, 0.4) 75%,
+    rgba(255, 255, 255, 0.9) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-text 3s ease-in-out infinite;
+}
+
+@keyframes shimmer-text {
+  0%, 100% { background-position: 200% 0; }
+  50% { background-position: -200% 0; }
+}
+
+/* Color Wheel Rotation */
+.color-wheel {
+  background: conic-gradient(
+    from 0deg,
+    var(--insights-blue) 0deg,
+    var(--insights-green) 90deg,
+    var(--insights-yellow) 180deg,
+    var(--insights-red) 270deg,
+    var(--insights-blue) 360deg
+  );
+  animation: wheel-rotate 20s linear infinite;
+}
+
+@keyframes wheel-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Color Pulse Animation (for loading) */
+.color-pulse {
+  animation: color-pulse 2s ease-in-out infinite;
+}
+
+@keyframes color-pulse {
+  0%, 100% { 
+    box-shadow: 0 0 20px 8px var(--insights-blue),
+                0 0 40px 16px rgba(0, 163, 224, 0.3);
+  }
+  25% { 
+    box-shadow: 0 0 20px 8px var(--insights-green),
+                0 0 40px 16px rgba(120, 190, 32, 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 20px 8px var(--insights-yellow),
+                0 0 40px 16px rgba(255, 205, 0, 0.3);
+  }
+  75% { 
+    box-shadow: 0 0 20px 8px var(--insights-red),
+                0 0 40px 16px rgba(228, 0, 43, 0.3);
+  }
+}
+
+/* Gradient text */
+.text-gradient {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.7) 100%);
+}
+
+/* Step indicator */
+.step-indicator {
+  @apply w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300;
+}
+
+.step-indicator.active {
+  @apply bg-gradient-to-br from-[#00A3E0] to-[#78BE20] text-white shadow-lg;
+  box-shadow: 0 0 20px rgba(0, 163, 224, 0.4);
+}
+
+.step-indicator.completed {
+  @apply bg-[#78BE20] text-white;
+}
+
+.step-indicator.pending {
+  @apply bg-white/10 text-white/40;
+}
+
+/* Tooltip styling */
+.tooltip-content {
+  @apply absolute z-50 px-3 py-2 text-sm rounded-lg backdrop-blur-xl border border-white/20;
+  background: rgba(15, 23, 42, 0.95);
+  max-width: 280px;
+}
+
+/* Gmail button */
+.gmail-button {
+  @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-all;
+  background: linear-gradient(135deg, #EA4335 0%, #FBBC04 50%, #34A853 100%);
+  background-size: 200% 200%;
+  animation: gmail-gradient 3s ease infinite;
+}
+
+.gmail-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(234, 67, 53, 0.4);
+}
+
+@keyframes gmail-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Energy color badges */
+.energy-badge {
+  @apply px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wide;
+}
+
+.energy-badge.cool-blue { @apply bg-[#00A3E0]/20 text-[#00A3E0] border border-[#00A3E0]/30; }
+.energy-badge.earth-green { @apply bg-[#78BE20]/20 text-[#78BE20] border border-[#78BE20]/30; }
+.energy-badge.sunshine-yellow { @apply bg-[#FFCD00]/20 text-[#FFCD00] border border-[#FFCD00]/30; }
+.energy-badge.fiery-red { @apply bg-[#E4002B]/20 text-[#E4002B] border border-[#E4002B]/30; }
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Focus states */
+input:focus, textarea:focus, button:focus-visible {
+  @apply outline-none ring-2 ring-[#00A3E0]/50;
+}
+
+/* Selection */
+::selection {
+  background: rgba(0, 163, 224, 0.3);
+}
